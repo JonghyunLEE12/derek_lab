@@ -1,0 +1,116 @@
+---
+import DiagramFrame from '../DiagramFrame.astro';
+interface Props { caption?: string; }
+const { caption = "왼쪽은 Anthropic 모노레포에 하루 들어간 변경 수다. 오른쪽은 Claude Code 저장소의 6월과 9월을 비교한 것인데 원문이 절대값을 밝히지 않아서 6월을 1로 놓은 상대 크기로 그렸다. 9월 막대 끝의 점선은 원문의 '넘게'를 나타낸다." } = Astro.props;
+const description = "Anthropic 모노레포에 하루 들어간 변경은 5월 약 2,500개에서 9월 30,000개 넘게로 늘었습니다. Claude Code 저장소에서는 6월에서 9월 사이 병합된 PR이 2배 넘게 늘었고 되돌린 PR 비율은 40% 넘게 줄었습니다. 막대가 차례로 자라고 되돌림 비율 막대는 줄어듭니다.";
+---
+<DiagramFrame caption={caption}>
+<svg class="desktop-diagram" viewBox="0 0 920 400" role="img" aria-label={description}>
+<text class="label" x="230" y="34" style="font-size: 16px">Anthropic 모노레포, 하루에 들어간 변경</text>
+<path class="route" d="M60 330 H400" />
+<rect class="bar-before grow-may" x="110" y="311.7" width="90" height="18.3" rx="3" />
+<g class="val-may"><text class="label" x="155" y="298" style="font-size: 15px">약 2,500</text></g>
+<rect class="bar-after grow-sep" x="250" y="110" width="90" height="220" rx="3" />
+<g class="val-sep">
+<rect class="bar-more" x="250" y="88" width="90" height="22" rx="3" />
+<text class="label accent-text" x="295" y="76" style="font-size: 15px">30,000 넘게</text>
+</g>
+<text class="small" x="155" y="354" style="font-size: 14px">5월</text>
+<text class="small" x="295" y="354" style="font-size: 14px">9월</text>
+
+<path class="route divider" d="M460 30 V370" />
+
+<text class="label" x="690" y="34" style="font-size: 16px">Claude Code 저장소, 6월과 9월</text>
+<text class="small" x="690" y="56" style="font-size: 13px">6월 값을 1로 놓은 상대 크기</text>
+<text class="label start" x="500" y="100" style="font-size: 15px">병합된 PR</text>
+<rect class="bar-before grow-x jun1" x="500" y="114" width="140" height="28" rx="3" />
+<text class="small start val-jun1" x="512" y="133" style="font-size: 13px; fill: currentColor">6월 · 1</text>
+<rect class="bar-after grow-x sep1" x="500" y="150" width="280" height="28" rx="3" />
+<g class="val-sep1">
+<rect class="bar-more" x="780" y="150" width="40" height="28" rx="3" />
+<text class="label start on-accent" x="512" y="169" style="font-size: 13px">9월 · 2배 넘게</text>
+</g>
+<text class="label start" x="500" y="230" style="font-size: 15px">되돌린 PR 비율</text>
+<rect class="bar-before grow-x jun2" x="500" y="244" width="140" height="28" rx="3" />
+<text class="small start val-jun2" x="512" y="263" style="font-size: 13px; fill: currentColor">6월 · 1</text>
+<rect class="bar-after shrink sep2" x="500" y="280" width="84" height="28" rx="3" />
+<g class="val-sep2">
+<text class="label start accent-text" x="598" y="299" style="font-size: 13px">9월 · 40% 넘게 감소</text>
+</g>
+<text class="small" x="690" y="352" style="font-size: 13px">리뷰를 없애지 않고 읽는 일 대부분을 기계로 옮겼다</text>
+</svg>
+<svg class="mobile-diagram" viewBox="0 0 320 660" role="img" aria-label={description}>
+<text class="label" x="160" y="24" style="font-size: 15px">Anthropic 모노레포,</text>
+<text class="label" x="160" y="44" style="font-size: 15px">하루에 들어간 변경</text>
+<path class="route" d="M30 270 H290" />
+<rect class="bar-before grow-may" x="60" y="255.8" width="80" height="14.2" rx="3" />
+<g class="val-may"><text class="label" x="100" y="244" style="font-size: 14px">약 2,500</text></g>
+<rect class="bar-after grow-sep" x="180" y="100" width="80" height="170" rx="3" />
+<g class="val-sep">
+<rect class="bar-more" x="180" y="80" width="80" height="20" rx="3" />
+<text class="label accent-text" x="220" y="70" style="font-size: 14px">30,000 넘게</text>
+</g>
+<text class="small" x="100" y="292" style="font-size: 13px">5월</text>
+<text class="small" x="220" y="292" style="font-size: 13px">9월</text>
+
+<path class="route divider" d="M20 320 H300" />
+
+<text class="label" x="160" y="352" style="font-size: 15px">Claude Code 저장소, 6월과 9월</text>
+<text class="small" x="160" y="372" style="font-size: 12px">6월 값을 1로 놓은 상대 크기</text>
+<text class="label start" x="20" y="410" style="font-size: 14px">병합된 PR</text>
+<rect class="bar-before grow-x jun1" x="20" y="422" width="120" height="26" rx="3" />
+<text class="small start val-jun1" x="30" y="440" style="font-size: 12px; fill: currentColor">6월 · 1</text>
+<rect class="bar-after grow-x sep1" x="20" y="456" width="240" height="26" rx="3" />
+<g class="val-sep1">
+<rect class="bar-more" x="260" y="456" width="36" height="26" rx="3" />
+<text class="label start on-accent" x="30" y="474" style="font-size: 12px">9월 · 2배 넘게</text>
+</g>
+<text class="label start" x="20" y="526" style="font-size: 14px">되돌린 PR 비율</text>
+<rect class="bar-before grow-x jun2" x="20" y="538" width="120" height="26" rx="3" />
+<text class="small start val-jun2" x="30" y="556" style="font-size: 12px; fill: currentColor">6월 · 1</text>
+<rect class="bar-after shrink sep2" x="20" y="572" width="72" height="26" rx="3" />
+<g class="val-sep2">
+<text class="label start accent-text" x="104" y="590" style="font-size: 12px">9월 · 40% 넘게 감소</text>
+</g>
+<text class="small" x="160" y="632" style="font-size: 12px">리뷰를 없애지 않고 읽는 일 대부분을</text>
+<text class="small" x="160" y="650" style="font-size: 12px">기계로 옮겼다</text>
+</svg>
+</DiagramFrame>
+<style>
+svg .start { text-anchor: start; }
+svg .divider { stroke-dasharray: 4 6; opacity: .6; }
+svg .bar-before { fill: var(--line); }
+svg .bar-after { fill: var(--accent); }
+svg .bar-more { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg .on-accent { fill: var(--surface); }
+svg .grow-may, svg .grow-sep { transform-box: fill-box; transform-origin: center bottom; }
+svg .grow-x, svg .shrink { transform-box: fill-box; transform-origin: left center; }
+svg .grow-may { animation: grow-may 16s ease-in-out infinite; }
+@keyframes grow-may { 0%, 3% { transform: scaleY(0); } 10%, 96% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+svg .val-may { animation: val-may 16s ease-in-out infinite; }
+@keyframes val-may { 0%, 10% { opacity: 0; } 13%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .grow-sep { animation: grow-sep 16s ease-in-out infinite; }
+@keyframes grow-sep { 0%, 13% { transform: scaleY(0); } 28%, 96% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+svg .val-sep { animation: val-sep 16s ease-in-out infinite; }
+@keyframes val-sep { 0%, 28% { opacity: 0; } 32%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .jun1 { animation: jun1 16s ease-in-out infinite; }
+@keyframes jun1 { 0%, 36% { transform: scaleX(0); } 42%, 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+svg .val-jun1 { animation: val-jun1 16s ease-in-out infinite; }
+@keyframes val-jun1 { 0%, 41% { opacity: 0; } 43%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .sep1 { animation: sep1 16s ease-in-out infinite; }
+@keyframes sep1 { 0%, 44% { transform: scaleX(0); } 54%, 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+svg .val-sep1 { animation: val-sep1 16s ease-in-out infinite; }
+@keyframes val-sep1 { 0%, 54% { opacity: 0; } 57%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .jun2 { animation: jun2 16s ease-in-out infinite; }
+@keyframes jun2 { 0%, 60% { transform: scaleX(0); } 66%, 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+svg .val-jun2 { animation: val-jun2 16s ease-in-out infinite; }
+@keyframes val-jun2 { 0%, 65% { opacity: 0; } 67%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .sep2 { animation: sep2 16s ease-in-out infinite; }
+@keyframes sep2 { 0%, 68% { transform: scaleX(0); } 72% { transform: scaleX(1.667); } 80%, 96% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+svg .val-sep2 { animation: val-sep2 16s ease-in-out infinite; }
+@keyframes val-sep2 { 0%, 80% { opacity: 0; } 83%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+ svg *, svg .pulse, svg .flow { animation: none !important; transition: none !important; opacity: 1; }
+ svg .grow-may, svg .grow-sep, svg .grow-x, svg .shrink { transform: none; }
+}
+</style>

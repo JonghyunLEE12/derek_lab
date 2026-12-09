@@ -1,0 +1,178 @@
+---
+import DiagramFrame from '../DiagramFrame.astro';
+interface Props { caption?: string; }
+const { caption = "PR마다 붙는 Claude 리뷰의 안쪽. 여러 에이전트가 동시에 버그를 찾고 별도 그룹이 발견마다 투표한다. 스타일, 진단, 정리만 다룬 발견은 버려지고 남은 것만 심각도순 인라인 코멘트가 된다. 움직이는 점 하나가 발견 하나다." } = Astro.props;
+const description = "리뷰는 diff를 저장소 전체와 PR이 밝힌 의도에 비춰 읽습니다. 여러 에이전트가 동시에 버그를 찾고, 별도 그룹이 발견마다 투표해 충분히 동의한 것만 남깁니다. 스타일, 진단, 정리만 다룬 발견은 버려집니다. 남은 발견은 Important, Nit, Pre-existing 태그가 붙은 심각도순 인라인 코멘트가 되고, 작성자는 모든 발견에 고치거나 이유를 적고 닫는 식으로 답해야 하며 열린 발견이 있으면 병합할 수 없습니다.";
+---
+<DiagramFrame caption={caption}>
+<svg class="desktop-diagram" viewBox="0 0 920 440" role="img" aria-label={description}>
+<g class="s0">
+<rect class="box" x="10" y="90" width="170" height="150" rx="8" />
+<text class="label" x="95" y="120" style="font-size: 15px">읽는 재료</text>
+<text class="small" x="95" y="152" style="font-size: 13px">PR의 diff</text>
+<text class="small" x="95" y="178" style="font-size: 13px">저장소 전체</text>
+<text class="small" x="95" y="204" style="font-size: 13px">PR이 밝힌 의도</text>
+</g>
+<path class="route" d="M180 165 H214" />
+<path class="arrow" d="M216 165 m-5 -4 5 4 -5 4" />
+
+<text class="label" x="305" y="40" style="font-size: 15px">여러 에이전트가 동시에</text>
+<g class="s1">
+<rect class="box" x="222" y="58" width="166" height="56" rx="8" />
+<text class="small" x="305" y="91" style="font-size: 13px">버그 찾기 에이전트</text>
+<rect class="box" x="222" y="138" width="166" height="56" rx="8" />
+<text class="small" x="305" y="171" style="font-size: 13px">버그 찾기 에이전트</text>
+<rect class="box" x="222" y="218" width="166" height="56" rx="8" />
+<text class="small" x="305" y="251" style="font-size: 13px">버그 찾기 에이전트</text>
+</g>
+<path class="route" d="M388 86 H430 M388 166 H430 M388 246 H430" />
+
+<g class="s2">
+<rect class="accent-box" x="432" y="58" width="176" height="216" rx="8" />
+<text class="label" x="520" y="96" style="font-size: 15px">별도 그룹이 투표</text>
+<text class="small" x="520" y="128" style="font-size: 13px">발견마다 표를 모아</text>
+<text class="small" x="520" y="152" style="font-size: 13px">충분히 동의해야</text>
+<text class="small" x="520" y="176" style="font-size: 13px">게시된다</text>
+<circle class="vote v1" cx="490" cy="222" r="9" />
+<circle class="vote v2" cx="520" cy="222" r="9" />
+<circle class="vote v3" cx="550" cy="222" r="9" />
+</g>
+<path class="route" d="M520 274 V312" />
+<path class="arrow" d="M520 314 m-4 -5 4 5 4 -5" />
+<g class="drop">
+<rect class="box weak" x="420" y="318" width="200" height="66" rx="8" />
+<text class="label" x="520" y="344" style="font-size: 14px">버려짐</text>
+<text class="small" x="520" y="368" style="font-size: 12px">스타일 · 진단 · 정리만 다룬 발견</text>
+</g>
+<path class="route" d="M608 166 H642" />
+<path class="arrow" d="M644 166 m-5 -4 5 4 -5 4" />
+
+<text class="label" x="775" y="40" style="font-size: 15px">심각도순 인라인 코멘트</text>
+<g class="s3">
+<rect class="accent-box" x="650" y="58" width="250" height="48" rx="8" />
+<text class="label start accent-text" x="666" y="87" style="font-size: 14px">Important</text>
+<text class="small start" x="760" y="87" style="font-size: 12px">고칠 버그</text>
+<rect class="box" x="650" y="114" width="250" height="48" rx="8" />
+<text class="label start" x="666" y="143" style="font-size: 14px">Nit</text>
+<text class="small start" x="760" y="143" style="font-size: 12px">사소한 지적</text>
+<rect class="box" x="650" y="170" width="250" height="48" rx="8" />
+<text class="label start" x="666" y="199" style="font-size: 14px">Pre-existing</text>
+<text class="small start" x="770" y="199" style="font-size: 12px">PR이 만든 버그 아님</text>
+</g>
+<g class="s4">
+<rect class="box" x="650" y="236" width="250" height="148" rx="8" />
+<text class="label" x="775" y="264" style="font-size: 14px">모든 발견에 답한다</text>
+<text class="small" x="775" y="290" style="font-size: 12px">고치거나, 이유를 적고 스레드를 닫거나</text>
+<text class="small" x="775" y="314" style="font-size: 12px">밤사이 에이전트가 고치기도 한다</text>
+<rect class="block" x="666" y="332" width="218" height="36" rx="6" />
+<text class="label on-accent" x="775" y="356" style="font-size: 13px">열린 발견이 있으면 병합 불가</text>
+</g>
+
+<circle class="token t1" cx="400" cy="86" r="6" />
+<circle class="token t2" cx="400" cy="166" r="6" />
+<circle class="token t3" cx="400" cy="246" r="6" />
+<text class="small" x="460" y="420" style="font-size: 13px">작은 PR은 대개 깨끗하게 돌아오고 1,000줄 넘는 PR은 대부분 무언가 걸린다</text>
+</svg>
+<svg class="mobile-diagram" viewBox="0 0 320 800" role="img" aria-label={description}>
+<g class="s0">
+<rect class="box" x="10" y="10" width="300" height="74" rx="8" />
+<text class="label" x="160" y="38" style="font-size: 14px">읽는 재료</text>
+<text class="small" x="160" y="64" style="font-size: 12px">PR의 diff · 저장소 전체 · PR이 밝힌 의도</text>
+</g>
+<path class="route" d="M160 84 V104" />
+<path class="arrow" d="M160 106 m-4 -5 4 5 4 -5" />
+<text class="label" x="160" y="128" style="font-size: 14px">여러 에이전트가 동시에</text>
+<g class="s1">
+<rect class="box" x="10" y="140" width="94" height="52" rx="8" />
+<text class="small" x="57" y="162" style="font-size: 11px">버그 찾기</text>
+<text class="small" x="57" y="178" style="font-size: 11px">에이전트</text>
+<rect class="box" x="113" y="140" width="94" height="52" rx="8" />
+<text class="small" x="160" y="162" style="font-size: 11px">버그 찾기</text>
+<text class="small" x="160" y="178" style="font-size: 11px">에이전트</text>
+<rect class="box" x="216" y="140" width="94" height="52" rx="8" />
+<text class="small" x="263" y="162" style="font-size: 11px">버그 찾기</text>
+<text class="small" x="263" y="178" style="font-size: 11px">에이전트</text>
+</g>
+<path class="route" d="M57 192 V222 M160 192 V222 M263 192 V222" />
+<g class="s2">
+<rect class="accent-box" x="10" y="224" width="300" height="112" rx="8" />
+<text class="label" x="160" y="252" style="font-size: 14px">별도 그룹이 투표</text>
+<text class="small" x="160" y="276" style="font-size: 12px">발견마다 표를 모아 충분히 동의해야 게시된다</text>
+<circle class="vote v1" cx="130" cy="310" r="8" />
+<circle class="vote v2" cx="160" cy="310" r="8" />
+<circle class="vote v3" cx="190" cy="310" r="8" />
+</g>
+<path class="route" d="M80 336 V362" />
+<path class="arrow" d="M80 364 m-4 -5 4 5 4 -5" />
+<path class="route" d="M240 336 V362" />
+<path class="arrow" d="M240 364 m-4 -5 4 5 4 -5" />
+<g class="drop">
+<rect class="box weak" x="10" y="368" width="140" height="70" rx="8" />
+<text class="label" x="80" y="394" style="font-size: 13px">버려짐</text>
+<text class="small" x="80" y="416" style="font-size: 11px">스타일 · 진단 · 정리</text>
+</g>
+<g class="s3">
+<rect class="accent-box" x="170" y="368" width="140" height="34" rx="6" />
+<text class="label accent-text" x="240" y="390" style="font-size: 12px">Important</text>
+<rect class="box" x="170" y="406" width="140" height="34" rx="6" />
+<text class="label" x="240" y="428" style="font-size: 12px">Nit</text>
+<rect class="box" x="170" y="444" width="140" height="34" rx="6" />
+<text class="label" x="240" y="466" style="font-size: 12px">Pre-existing</text>
+<text class="small" x="240" y="496" style="font-size: 11px">심각도순 인라인 코멘트</text>
+</g>
+<path class="route" d="M240 504 V526" />
+<path class="arrow" d="M240 528 m-4 -5 4 5 4 -5" />
+<g class="s4">
+<rect class="box" x="10" y="532" width="300" height="160" rx="8" />
+<text class="label" x="160" y="560" style="font-size: 14px">모든 발견에 답한다</text>
+<text class="small" x="160" y="586" style="font-size: 12px">고치거나, 이유를 적고 스레드를 닫거나</text>
+<text class="small" x="160" y="610" style="font-size: 12px">밤사이 에이전트가 고치기도 한다</text>
+<rect class="block" x="30" y="630" width="260" height="40" rx="6" />
+<text class="label on-accent" x="160" y="656" style="font-size: 13px">열린 발견이 있으면 병합 불가</text>
+</g>
+<text class="small" x="160" y="728" style="font-size: 12px">작은 PR은 대개 깨끗하게 돌아오고</text>
+<text class="small" x="160" y="748" style="font-size: 12px">1,000줄 넘는 PR은 대부분 무언가 걸린다</text>
+<circle class="token m1" cx="57" cy="200" r="6" />
+<circle class="token m2" cx="160" cy="200" r="6" />
+<circle class="token m3" cx="263" cy="200" r="6" />
+</svg>
+</DiagramFrame>
+<style>
+svg .start { text-anchor: start; }
+svg .weak { stroke-dasharray: 5 5; }
+svg .on-accent { fill: var(--surface); }
+svg .block { fill: var(--accent); }
+svg .vote { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+svg .token { fill: var(--accent); opacity: 0; }
+svg .s1 { animation: s1 14s ease-in-out infinite; }
+@keyframes s1 { 0%, 4%, 24%, 100% { opacity: .6; } 7%, 21% { opacity: 1; } }
+svg .s2 { animation: s2 14s ease-in-out infinite; }
+@keyframes s2 { 0%, 24%, 50%, 100% { opacity: .6; } 27%, 47% { opacity: 1; } }
+svg .vote { animation: vote 14s ease-in-out infinite; }
+svg .v2 { animation-delay: .5s; }
+svg .v3 { animation-delay: 1s; }
+@keyframes vote { 0%, 28%, 48%, 100% { fill: var(--surface); } 31%, 45% { fill: var(--accent); } }
+svg .drop { animation: drop 14s ease-in-out infinite; }
+@keyframes drop { 0%, 46%, 62%, 100% { opacity: .55; } 49%, 59% { opacity: 1; } }
+svg .s3 { animation: s3 14s ease-in-out infinite; }
+@keyframes s3 { 0%, 50%, 74%, 100% { opacity: .6; } 53%, 71% { opacity: 1; } }
+svg .s4 { animation: s4 14s ease-in-out infinite; }
+@keyframes s4 { 0%, 72%, 98%, 100% { opacity: .6; } 75%, 95% { opacity: 1; } }
+/* desktop tokens: finder → vote → comment or drop */
+svg .t1 { animation: t1 14s ease-in-out infinite; }
+@keyframes t1 { 0%, 8% { opacity: 0; transform: translate(0, 0); } 11% { opacity: 1; transform: translate(0, 0); } 24% { opacity: 1; transform: translate(110px, 112px); } 30% { opacity: 1; transform: translate(110px, 112px); } 46% { opacity: 1; transform: translate(244px, -4px); } 50%, 100% { opacity: 0; transform: translate(244px, -4px); } }
+svg .t2 { animation: t2 14s ease-in-out infinite; }
+@keyframes t2 { 0%, 10% { opacity: 0; transform: translate(0, 0); } 13% { opacity: 1; transform: translate(0, 0); } 26% { opacity: 1; transform: translate(120px, 32px); } 32% { opacity: 1; transform: translate(120px, 32px); } 48% { opacity: 1; transform: translate(120px, 146px); } 52%, 100% { opacity: 0; transform: translate(120px, 146px); } }
+svg .t3 { animation: t3 14s ease-in-out infinite; }
+@keyframes t3 { 0%, 12% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; transform: translate(0, 0); } 28% { opacity: 1; transform: translate(130px, -48px); } 34% { opacity: 1; transform: translate(130px, -48px); } 50% { opacity: 1; transform: translate(244px, -52px); } 54%, 100% { opacity: 0; transform: translate(244px, -52px); } }
+/* mobile tokens drop from finders into the vote box */
+svg .m1, svg .m2, svg .m3 { animation: m 14s ease-in-out infinite; }
+svg .m2 { animation-delay: .4s; }
+svg .m3 { animation-delay: .8s; }
+@keyframes m { 0%, 8% { opacity: 0; transform: translate(0, 0); } 11% { opacity: 1; transform: translate(0, 0); } 26% { opacity: 1; transform: translate(0, 88px); } 32%, 100% { opacity: 0; transform: translate(0, 88px); } }
+@media (prefers-reduced-motion: reduce) {
+ svg *, svg .pulse, svg .flow { animation: none !important; transition: none !important; opacity: 1; }
+ svg .token { display: none; }
+ svg .vote { fill: var(--accent); }
+}
+</style>

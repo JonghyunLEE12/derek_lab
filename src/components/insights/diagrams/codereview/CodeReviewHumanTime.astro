@@ -1,0 +1,123 @@
+---
+import DiagramFrame from '../DiagramFrame.astro';
+interface Props { caption?: string; }
+const { caption = "원문이 말하는 사람 시간은 리뷰하는 시간과 나쁜 코드가 망가뜨린 것을 고치는 시간을 합친 것이다. 막대 길이는 설명용이고 원문 수치가 아니다. 아래 칸은 팀이 실제로 재는 값과 가드레일이다." } = Astro.props;
+const description = "사람 시간은 리뷰하는 시간과 고치는 시간의 합입니다. 리뷰 시간만 줄이고 고치는 시간이 늘면 시간을 아낀 게 아니라 옮긴 것이고, 고치는 시간이 그대로일 때만 아낀 것입니다. 팀은 PR당 사람 승인 수의 중앙값과 95퍼센타일, 사람 코멘트 수, PR이 사람을 기다린 시간을 재고 되돌림 비율과 장애 비율을 가드레일로 둡니다.";
+---
+<DiagramFrame caption={caption}>
+<svg class="desktop-diagram" viewBox="0 0 920 430" role="img" aria-label={description}>
+<text class="label" x="460" y="30" style="font-size: 16px">사람 시간 = 리뷰하는 시간 + 고치는 시간</text>
+<rect class="key-review" x="300" y="48" width="16" height="12" rx="2" />
+<text class="small start" x="322" y="59" style="font-size: 13px">리뷰하는 시간</text>
+<rect class="key-fix" x="470" y="48" width="16" height="12" rx="2" />
+<text class="small start" x="492" y="59" style="font-size: 13px">나쁜 코드가 망가뜨린 것을 고치는 시간</text>
+
+<g class="row0">
+<text class="label start" x="30" y="112" style="font-size: 15px">사람이 줄마다 읽을 때</text>
+<rect class="seg-review" x="230" y="92" width="300" height="30" rx="3" />
+<rect class="seg-fix" x="530" y="92" width="120" height="30" rx="3" />
+</g>
+<g class="row1">
+<text class="label start" x="30" y="172" style="font-size: 15px">리뷰만 줄이면</text>
+<rect class="seg-review" x="230" y="152" width="100" height="30" rx="3" />
+<rect class="seg-fix grow-fix" x="330" y="152" width="330" height="30" rx="3" />
+<g class="tag1"><text class="label start warn" x="676" y="172" style="font-size: 14px">아낀 게 아니라 옮겼다</text></g>
+</g>
+<g class="row2">
+<text class="label start" x="30" y="232" style="font-size: 15px">팀이 노리는 것</text>
+<rect class="seg-review" x="230" y="212" width="100" height="30" rx="3" />
+<rect class="seg-fix" x="330" y="212" width="120" height="30" rx="3" />
+<g class="tag2">
+<path class="saved" d="M450 227 H650" />
+<text class="label start accent-text" x="676" y="232" style="font-size: 14px">아낀 시간</text>
+</g>
+</g>
+
+<g class="metrics">
+<rect class="box" x="30" y="282" width="520" height="122" rx="8" />
+<text class="label start" x="50" y="312" style="font-size: 15px">사람 시간을 재는 값</text>
+<text class="small start" x="50" y="340" style="font-size: 13px">PR당 사람 승인 수 (중앙값 · 95퍼센타일)</text>
+<text class="small start" x="50" y="364" style="font-size: 13px">사람이 단 코멘트 수</text>
+<text class="small start" x="50" y="388" style="font-size: 13px">PR이 사람을 기다린 시간</text>
+</g>
+<g class="guard">
+<rect class="accent-box" x="570" y="282" width="320" height="122" rx="8" />
+<text class="label start" x="590" y="312" style="font-size: 15px">가드레일</text>
+<text class="small start" x="590" y="340" style="font-size: 13px">되돌림 비율 · 장애 비율</text>
+<text class="small start" x="590" y="364" style="font-size: 13px">이게 오르면 사람 시간을</text>
+<text class="small start" x="590" y="388" style="font-size: 13px">아낀 게 아니라 옮긴 것</text>
+</g>
+</svg>
+<svg class="mobile-diagram" viewBox="0 0 320 640" role="img" aria-label={description}>
+<text class="label" x="160" y="24" style="font-size: 15px">사람 시간 =</text>
+<text class="label" x="160" y="44" style="font-size: 15px">리뷰하는 시간 + 고치는 시간</text>
+<rect class="key-review" x="20" y="62" width="14" height="11" rx="2" />
+<text class="small start" x="40" y="72" style="font-size: 12px">리뷰하는 시간</text>
+<rect class="key-fix" x="20" y="82" width="14" height="11" rx="2" />
+<text class="small start" x="40" y="92" style="font-size: 12px">나쁜 코드가 망가뜨린 것을 고치는 시간</text>
+
+<g class="row0">
+<text class="label start" x="20" y="132" style="font-size: 14px">사람이 줄마다 읽을 때</text>
+<rect class="seg-review" x="20" y="142" width="180" height="26" rx="3" />
+<rect class="seg-fix" x="200" y="142" width="72" height="26" rx="3" />
+</g>
+<g class="row1">
+<text class="label start" x="20" y="200" style="font-size: 14px">리뷰만 줄이면</text>
+<rect class="seg-review" x="20" y="210" width="60" height="26" rx="3" />
+<rect class="seg-fix grow-fix" x="80" y="210" width="198" height="26" rx="3" />
+<g class="tag1"><text class="label start warn" x="20" y="258" style="font-size: 13px">아낀 게 아니라 옮겼다</text></g>
+</g>
+<g class="row2">
+<text class="label start" x="20" y="296" style="font-size: 14px">팀이 노리는 것</text>
+<rect class="seg-review" x="20" y="306" width="60" height="26" rx="3" />
+<rect class="seg-fix" x="80" y="306" width="72" height="26" rx="3" />
+<g class="tag2">
+<path class="saved" d="M152 319 H272" />
+<text class="label start accent-text" x="20" y="354" style="font-size: 13px">아낀 시간</text>
+</g>
+</g>
+
+<g class="metrics">
+<rect class="box" x="10" y="380" width="300" height="122" rx="8" />
+<text class="label start" x="26" y="408" style="font-size: 14px">사람 시간을 재는 값</text>
+<text class="small start" x="26" y="434" style="font-size: 12px">PR당 사람 승인 수 (중앙값 · 95퍼센타일)</text>
+<text class="small start" x="26" y="458" style="font-size: 12px">사람이 단 코멘트 수</text>
+<text class="small start" x="26" y="482" style="font-size: 12px">PR이 사람을 기다린 시간</text>
+</g>
+<g class="guard">
+<rect class="accent-box" x="10" y="514" width="300" height="110" rx="8" />
+<text class="label start" x="26" y="542" style="font-size: 14px">가드레일</text>
+<text class="small start" x="26" y="568" style="font-size: 12px">되돌림 비율 · 장애 비율</text>
+<text class="small start" x="26" y="592" style="font-size: 12px">이게 오르면 사람 시간을</text>
+<text class="small start" x="26" y="612" style="font-size: 12px">아낀 게 아니라 옮긴 것</text>
+</g>
+</svg>
+</DiagramFrame>
+<style>
+svg .start { text-anchor: start; }
+svg .key-review, svg .seg-review { fill: var(--accent); fill-opacity: .4; }
+svg .key-fix, svg .seg-fix { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg .seg-fix { fill: var(--accent); fill-opacity: .08; }
+svg .warn { fill: var(--muted); }
+svg .saved { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+svg .grow-fix { transform-box: fill-box; transform-origin: left center; animation: grow-fix 15s ease-in-out infinite; }
+@keyframes grow-fix { 0%, 26% { transform: scaleX(.36); } 40%, 96% { transform: scaleX(1); } 100% { transform: scaleX(.36); } }
+svg .row0 { animation: row0 15s ease-in-out infinite; }
+@keyframes row0 { 0%, 100% { opacity: .55; } 3%, 18% { opacity: 1; } 22%, 96% { opacity: .55; } }
+svg .row1 { animation: row1 15s ease-in-out infinite; }
+@keyframes row1 { 0%, 18% { opacity: 0; } 22%, 46% { opacity: 1; } 50%, 96% { opacity: .55; } 100% { opacity: 0; } }
+svg .tag1 { animation: tag1 15s ease-in-out infinite; }
+@keyframes tag1 { 0%, 40% { opacity: 0; } 43%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .row2 { animation: row2 15s ease-in-out infinite; }
+@keyframes row2 { 0%, 48% { opacity: 0; } 52%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .tag2 { animation: tag2 15s ease-in-out infinite; }
+@keyframes tag2 { 0%, 56% { opacity: 0; } 60%, 96% { opacity: 1; } 100% { opacity: 0; } }
+svg .metrics { animation: metrics 15s ease-in-out infinite; }
+@keyframes metrics { 0%, 64% { opacity: .55; } 68%, 78% { opacity: 1; } 82%, 100% { opacity: .55; } }
+svg .guard { animation: guard 15s ease-in-out infinite; }
+@keyframes guard { 0%, 76% { opacity: .55; } 80%, 96% { opacity: 1; } 100% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+ svg *, svg .pulse, svg .flow { animation: none !important; transition: none !important; opacity: 1; }
+ svg .grow-fix { transform: none; }
+}
+</style>

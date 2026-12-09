@@ -1,0 +1,176 @@
+---
+import DiagramFrame from '../DiagramFrame.astro';
+interface Props { caption?: string; }
+const { caption = "사람 승인을 몇 명 받을지는 작성자가 아니라 변경이 정한다. 왼쪽 예시는 원문 표에 나온 것이고 가운데 분류기 두 개와 늘 사람이 필요한 경로가 등급을 고른다. 아래 세 줄은 가벼운 경로에 붙은 조건이다." } = Astro.props;
+const description = "문서 수정 같은 낮은 위험 변경은 자동 리뷰와 보안 검사가 통과하면 사람 승인이 필요 없고, 캐시나 자동 업데이터나 시스템 프롬프트를 건드리는 중간 위험 변경은 한 명, 가장 위험한 코드와 늘 두 명이 필요한 경로는 두 명이 승인합니다. 첫 번째 분류기가 변경을 읽고 등급을 고르고, 두 번째 분류기가 등급과 별개로 사람이 더 필요한지 묻습니다. 소유자가 민감하다고 적은 경로와 CI 워크플로 파일은 늘 사람이 봅니다. 가벼운 경로는 신뢰 목록에 있는 작성자만 쓰고, 에이전트 승인은 사람 승인으로 치지 않으며, 승인은 특정 커밋 하나에만 유효합니다.";
+---
+<DiagramFrame caption={caption}>
+<svg class="desktop-diagram" viewBox="0 0 920 470" role="img" aria-label={description}>
+<text class="small" x="125" y="34" style="font-size: 13px">변경</text>
+<text class="small" x="425" y="34" style="font-size: 13px">등급을 고르는 쪽</text>
+<text class="small" x="770" y="34" style="font-size: 13px">필요한 사람 승인</text>
+
+<g class="r0">
+<rect class="box" x="20" y="54" width="210" height="64" rx="8" />
+<text class="label" x="125" y="80" style="font-size: 14px">문서 · 문구 수정</text>
+<text class="small" x="125" y="102" style="font-size: 12px">플래그 뒤에 덧붙이는 변경</text>
+<rect class="accent-box" x="640" y="54" width="260" height="64" rx="8" />
+<text class="label start" x="658" y="80" style="font-size: 14px">낮음 · 0명</text>
+<text class="small start" x="658" y="102" style="font-size: 12px">자동 리뷰와 보안 검사가 초록이면</text>
+</g>
+<g class="r1">
+<rect class="box" x="20" y="144" width="210" height="64" rx="8" />
+<text class="label" x="125" y="170" style="font-size: 14px">자동 업데이터 변경</text>
+<text class="small" x="125" y="192" style="font-size: 12px">캐시 · 시스템 프롬프트도 여기</text>
+<rect class="accent-box" x="640" y="144" width="260" height="64" rx="8" />
+<text class="label start" x="658" y="170" style="font-size: 14px">중간 · 1명</text>
+<text class="small start" x="658" y="192" style="font-size: 12px">평범한 제품 변경과 민감한 영역</text>
+</g>
+<g class="r2">
+<rect class="box" x="20" y="234" width="210" height="64" rx="8" />
+<text class="label" x="125" y="260" style="font-size: 14px">가장 위험한 코드</text>
+<text class="small" x="125" y="282" style="font-size: 12px">늘 두 명이 필요한 경로</text>
+<rect class="accent-box" x="640" y="234" width="260" height="64" rx="8" />
+<text class="label start" x="658" y="260" style="font-size: 14px">높음 · 2명</text>
+<text class="small start" x="658" y="282" style="font-size: 12px">사람 둘이 승인</text>
+</g>
+
+<path class="route" d="M230 86 H290 M230 176 H290 M230 266 H290" />
+<path class="route" d="M560 86 H634 M560 176 H634 M560 266 H634" />
+<path class="flow f0" d="M230 86 H290 M560 86 H634" />
+<path class="flow f1" d="M230 176 H290 M560 176 H634" />
+<path class="flow f2" d="M230 266 H290 M560 266 H634" />
+
+<rect class="box solid" x="292" y="54" width="266" height="244" rx="10" />
+<g class="c1">
+<text class="label" x="425" y="88" style="font-size: 14px">분류기 1</text>
+<text class="small" x="425" y="110" style="font-size: 12px">변경을 읽고 위험 등급을 고른다</text>
+</g>
+<path class="route divider" d="M312 130 H538" />
+<g class="c2">
+<text class="label" x="425" y="160" style="font-size: 14px">분류기 2</text>
+<text class="small" x="425" y="182" style="font-size: 12px">등급이 아니라고 해도</text>
+<text class="small" x="425" y="200" style="font-size: 12px">이 변경엔 사람이 더 필요한가</text>
+</g>
+<path class="route divider" d="M312 220 H538" />
+<g class="c3">
+<text class="label" x="425" y="250" style="font-size: 14px">늘 사람이 보는 경로</text>
+<text class="small" x="425" y="272" style="font-size: 12px">소유자가 적은 민감 경로 · CI 워크플로</text>
+</g>
+
+<g class="n0">
+<rect class="box" x="20" y="330" width="280" height="110" rx="8" />
+<text class="label start" x="36" y="358" style="font-size: 14px">신뢰 목록의 작성자만</text>
+<text class="small start" x="36" y="384" style="font-size: 12px">가벼운 경로는 주로 저장소를 맡은 팀</text>
+<text class="small start" x="36" y="406" style="font-size: 12px">나머지는 두 번째 사람이 승인</text>
+</g>
+<g class="n1">
+<rect class="box" x="320" y="330" width="280" height="110" rx="8" />
+<text class="label start" x="336" y="358" style="font-size: 14px">에이전트 승인은 안 센다</text>
+<text class="small start" x="336" y="384" style="font-size: 12px">자동 리뷰가 낮은 위험은 통과시켜도</text>
+<text class="small start" x="336" y="406" style="font-size: 12px">사람 자리를 채우지는 못한다</text>
+</g>
+<g class="n2">
+<rect class="box" x="620" y="330" width="280" height="110" rx="8" />
+<text class="label start" x="636" y="358" style="font-size: 14px">승인은 커밋 하나에만</text>
+<text class="small start" x="636" y="384" style="font-size: 12px">에이전트 푸시나 손으로 푼 병합이</text>
+<text class="small start" x="636" y="406" style="font-size: 12px">들어오면 다시 승인받는다</text>
+</g>
+</svg>
+<svg class="mobile-diagram" viewBox="0 0 320 900" role="img" aria-label={description}>
+<rect class="box solid" x="10" y="10" width="300" height="196" rx="10" />
+<text class="small" x="160" y="34" style="font-size: 12px">등급을 고르는 쪽</text>
+<g class="c1">
+<text class="label" x="160" y="60" style="font-size: 14px">분류기 1</text>
+<text class="small" x="160" y="80" style="font-size: 12px">변경을 읽고 위험 등급을 고른다</text>
+</g>
+<g class="c2">
+<text class="label" x="160" y="112" style="font-size: 14px">분류기 2</text>
+<text class="small" x="160" y="132" style="font-size: 12px">이 변경엔 사람이 더 필요한가</text>
+</g>
+<g class="c3">
+<text class="label" x="160" y="164" style="font-size: 14px">늘 사람이 보는 경로</text>
+<text class="small" x="160" y="184" style="font-size: 12px">민감 경로 · CI 워크플로</text>
+</g>
+<g class="r0">
+<rect class="box" x="10" y="226" width="148" height="70" rx="8" />
+<text class="label" x="84" y="254" style="font-size: 13px">문서 · 문구 수정</text>
+<text class="small" x="84" y="276" style="font-size: 11px">플래그 뒤 덧붙이기</text>
+<rect class="accent-box" x="172" y="226" width="138" height="70" rx="8" />
+<text class="label" x="241" y="254" style="font-size: 13px">낮음 · 0명</text>
+<text class="small" x="241" y="276" style="font-size: 11px">자동 검사가 초록이면</text>
+</g>
+<g class="r1">
+<rect class="box" x="10" y="306" width="148" height="70" rx="8" />
+<text class="label" x="84" y="334" style="font-size: 13px">자동 업데이터 변경</text>
+<text class="small" x="84" y="356" style="font-size: 11px">캐시 · 시스템 프롬프트</text>
+<rect class="accent-box" x="172" y="306" width="138" height="70" rx="8" />
+<text class="label" x="241" y="334" style="font-size: 13px">중간 · 1명</text>
+<text class="small" x="241" y="356" style="font-size: 11px">평범한 제품 변경도</text>
+</g>
+<g class="r2">
+<rect class="box" x="10" y="386" width="148" height="70" rx="8" />
+<text class="label" x="84" y="414" style="font-size: 13px">가장 위험한 코드</text>
+<text class="small" x="84" y="436" style="font-size: 11px">늘 두 명이 필요한 경로</text>
+<rect class="accent-box" x="172" y="386" width="138" height="70" rx="8" />
+<text class="label" x="241" y="414" style="font-size: 13px">높음 · 2명</text>
+<text class="small" x="241" y="436" style="font-size: 11px">사람 둘이 승인</text>
+</g>
+<path class="route" d="M158 261 H170 M158 341 H170 M158 421 H170" />
+<path class="flow f0" d="M158 261 H170" />
+<path class="flow f1" d="M158 341 H170" />
+<path class="flow f2" d="M158 421 H170" />
+<g class="n0">
+<rect class="box" x="10" y="486" width="300" height="110" rx="8" />
+<text class="label start" x="26" y="514" style="font-size: 14px">신뢰 목록의 작성자만</text>
+<text class="small start" x="26" y="540" style="font-size: 12px">가벼운 경로는 주로 저장소를 맡은 팀</text>
+<text class="small start" x="26" y="562" style="font-size: 12px">나머지는 두 번째 사람이 승인</text>
+</g>
+<g class="n1">
+<rect class="box" x="10" y="606" width="300" height="110" rx="8" />
+<text class="label start" x="26" y="634" style="font-size: 14px">에이전트 승인은 안 센다</text>
+<text class="small start" x="26" y="660" style="font-size: 12px">자동 리뷰가 낮은 위험은 통과시켜도</text>
+<text class="small start" x="26" y="682" style="font-size: 12px">사람 자리를 채우지는 못한다</text>
+</g>
+<g class="n2">
+<rect class="box" x="10" y="726" width="300" height="110" rx="8" />
+<text class="label start" x="26" y="754" style="font-size: 14px">승인은 커밋 하나에만</text>
+<text class="small start" x="26" y="780" style="font-size: 12px">에이전트 푸시나 손으로 푼 병합이</text>
+<text class="small start" x="26" y="802" style="font-size: 12px">들어오면 다시 승인받는다</text>
+</g>
+</svg>
+</DiagramFrame>
+<style>
+svg .start { text-anchor: start; }
+svg .solid { fill: var(--surface); }
+svg .divider { stroke-dasharray: 4 5; opacity: .7; }
+svg .r0 { animation: r0 18s ease-in-out infinite; }
+@keyframes r0 { 0%, 1%, 22%, 100% { opacity: .5; } 4%, 19% { opacity: 1; } }
+svg .r1 { animation: r1 18s ease-in-out infinite; }
+@keyframes r1 { 0%, 22%, 44%, 100% { opacity: .5; } 25%, 41% { opacity: 1; } }
+svg .r2 { animation: r2 18s ease-in-out infinite; }
+@keyframes r2 { 0%, 44%, 66%, 100% { opacity: .5; } 47%, 63% { opacity: 1; } }
+svg .f0 { animation: stream 3s linear infinite, f0 18s ease-in-out infinite; }
+@keyframes f0 { 0%, 1%, 22%, 100% { opacity: 0; } 4%, 19% { opacity: 1; } }
+svg .f1 { animation: stream 3s linear infinite, f1 18s ease-in-out infinite; }
+@keyframes f1 { 0%, 22%, 44%, 100% { opacity: 0; } 25%, 41% { opacity: 1; } }
+svg .f2 { animation: stream 3s linear infinite, f2 18s ease-in-out infinite; }
+@keyframes f2 { 0%, 44%, 66%, 100% { opacity: 0; } 47%, 63% { opacity: 1; } }
+@keyframes stream { to { stroke-dashoffset: -56; } }
+svg .c1 { animation: c1 18s ease-in-out infinite; }
+@keyframes c1 { 0%, 4%, 60%, 100% { opacity: .55; } 6%, 12%, 27%, 33%, 49%, 55% { opacity: 1; } 15%, 24%, 36%, 46% { opacity: .55; } }
+svg .c2 { animation: c2 18s ease-in-out infinite; }
+@keyframes c2 { 0%, 10%, 62%, 100% { opacity: .55; } 12%, 18%, 33%, 39%, 55%, 61% { opacity: 1; } 21%, 30%, 42%, 52% { opacity: .55; } }
+svg .c3 { animation: c3 18s ease-in-out infinite; }
+@keyframes c3 { 0%, 50%, 66%, 100% { opacity: .55; } 54%, 63% { opacity: 1; } }
+svg .n0 { animation: n0 18s ease-in-out infinite; }
+@keyframes n0 { 0%, 66%, 78%, 100% { opacity: .55; } 69%, 76% { opacity: 1; } }
+svg .n1 { animation: n1 18s ease-in-out infinite; }
+@keyframes n1 { 0%, 76%, 88%, 100% { opacity: .55; } 79%, 86% { opacity: 1; } }
+svg .n2 { animation: n2 18s ease-in-out infinite; }
+@keyframes n2 { 0%, 86%, 98%, 100% { opacity: .55; } 89%, 96% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+ svg *, svg .pulse, svg .flow { animation: none !important; transition: none !important; opacity: 1; }
+ svg .flow { stroke-dasharray: none; stroke-width: 1.5; }
+}
+</style>
